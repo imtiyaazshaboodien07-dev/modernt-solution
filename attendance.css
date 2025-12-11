@@ -1,0 +1,167 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background: linear-gradient(purple, blue);
+    padding-top: 20px;
+    transition: width 0.3s;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.sidebar.collapsed {
+    width: 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #eee;
+}
+
+.sidebar a:hover {
+    background-color: #ffffff1a;
+}
+
+.sidebar a.active {
+    background-color: #35095e;
+    border-left: 4px solid #fff;
+}
+
+/* Sidebar toggle button */
+#sidebar-toggle {
+    position: fixed;
+    top: 20px;
+    left: 10px;
+    z-index: 9999;
+    font-size: 20px;
+    background: #7522c3;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: left 0.3s;
+}
+
+/* Main content */
+.main {
+    margin-left: 220px;
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar.collapsed ~ .main {
+    margin-left: 0;
+}
+
+/* Cards */
+.card {
+    background-color: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    overflow: hidden;
+    word-break: break-word;
+}
+
+.card table {
+    width: 100%;
+    table-layout: fixed;
+    overflow-x: auto;
+}
+
+.card canvas {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+}
+
+.card:hover {
+    background-color: #35095e;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 2px solid #555;
+    padding: 8px;
+    text-align: left;
+    color: #ddd;
+}
+
+table th {
+    background-color: #7522c3;
+}
+
+form input, form select, form textarea {
+    background-color: #2a2a2a;
+    border: 1px solid #555;
+    color: #ddd;
+    padding: 5px;
+    margin-top: 5px;
+    display: block;
+    width: 95%;
+    border-radius: 4px;
+}
+
+form input[type="submit"] {
+    background-color: #7522c3;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+form input[type="submit"]:hover {
+    background-color: #8e44ad;
+}
+
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Employee select dropdown */
+#employee-select {
+    width: 95%;
+    margin-top: 5px;
+}

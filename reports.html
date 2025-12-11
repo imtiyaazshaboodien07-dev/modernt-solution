@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR System - Reports</title>
+<link rel="stylesheet" href="reports.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+<button id="sidebar-toggle">&#9776;</button>
+
+<div class="sidebar" id="sidebar">
+    <div class="logo">ModernTech</div>
+    <a href="login.html">Logout</a>
+    <a href="index.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="payroll.html">Payroll</a>
+    <a href="leave.html">Time Off</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="reports.html" class="active">Reports</a>
+    <a href="calendar.html">Calendar</a>
+</div>
+
+<div class="main">
+    <header>
+        <h1>ModernTech HR System</h1>
+        <p>Employee Management System</p>
+    </header>
+
+    <!-- Employee Review -->
+    <div class="card" id="employee-review-card">
+        <h2>Write Employee Review</h2>
+        <form id="employee-review-form">
+            <label for="review-employee">Select Employee:</label>
+            <select id="review-employee"></select>
+
+            <label for="review-text">Review:</label>
+            <textarea id="review-text" rows="6" placeholder="Write your review here..."></textarea>
+
+            <input type="submit" value="Save Review">
+        </form>
+    </div>
+
+    <!-- Employee Summary -->
+    <div class="card" id="employee-summary-card">
+        <h2>Employee Summary Report</h2>
+        <form id="employee-report">
+            <input type="submit" value="Generate Report PDF">
+        </form>
+        <canvas id="chart-employee-summary"></canvas>
+        <table border="1" id="employee-summary-table">
+            <tr><th>Department</th><th>Employee Count</th><th>Average Salary</th><th>Total Salary</th></tr>
+        </table>
+    </div>
+
+    <!-- Payroll -->
+    <div class="card" id="payroll-card">
+        <h2>Payroll Report</h2>
+        <form id="payroll-report">
+            <input type="submit" value="Generate Report PDF">
+        </form>
+        <canvas id="chart-payroll"></canvas>
+        <table border="1" id="payroll-summary-table">
+            <tr><th>Employee</th><th>Base Salary</th><th>Hours Worked</th><th>Deductions</th><th>Final Salary</th></tr>
+        </table>
+    </div>
+
+    <!-- Attendance -->
+    <div class="card" id="attendance-card">
+        <h2>Attendance Report</h2>
+        <form id="attendance-report">
+            <input type="submit" value="Generate Report PDF">
+        </form>
+        <canvas id="chart-attendance"></canvas>
+    </div>
+
+    <!-- Leave -->
+    <div class="card" id="leave-card">
+        <h2>Leave Report</h2>
+        <form id="leave-report">
+            <input type="submit" value="Generate Report PDF">
+        </form>
+        <canvas id="chart-leave"></canvas>
+    </div>
+
+    <footer>
+        <p><strong>ModernTech HR System</strong></p>
+        <p>Dynamic Reports - Data-Driven</p>
+        <p>© 2025 ModernTech Solutions</p>
+    </footer>
+</div>
+
+<script src="reports.js"></script>
+</body>
+</html>

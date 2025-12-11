@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR System - Employees</title>
+<link rel="stylesheet" href="employees.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">ModernTech</div>
+    </div>
+    <ul>
+        <li><a href="login.html">Logout</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li class="active"><a href="employee.html">Employees</a></li>
+        <li><a href="payroll.html">Payroll</a></li>
+        <li><a href="leave.html">Time Off</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+    </ul>
+</div>
+
+<!-- Toggle Button -->
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<!-- Main Content -->
+<div class="main" id="main">
+    <header>
+        <h1>Employee Management</h1>
+        <p>View and Manage Employees</p>
+    </header>
+
+    <!-- Employee Cards Section -->
+    <section id="employee-section" class="cards-grid">
+        <!-- Cards are dynamically injected here -->
+    </section>
+</div>
+
+<script src="employees.js"></script>
+</body>
+</html>

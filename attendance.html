@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR System - Attendance</title>
+<link rel="stylesheet" href="attendance.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Sidebar toggle button -->
+<button id="sidebar-toggle">&#9776;</button>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="logo">ModernTech</div>
+    <ul>
+        <li><a href="login.html">Logout</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="employees.html">Employees</a></li>
+        <li><a href="payroll.html">Payroll</a></li>
+        <li><a href="leave.html">Time Off</a></li>
+        <li><a href="attendance.html" class="active">Attendance</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+    </ul>
+</div>
+
+<!-- Main content -->
+<div class="main" id="main-content">
+    <header>
+        <h1>ModernTech HR System</h1>
+        <p>Employee Management System</p>
+    </header>
+
+    <section id="attendance">
+        <h2>Attendance Tracking</h2>
+
+        <!-- Mark Attendance Form -->
+        <div class="card">
+            <h3>Mark Attendance</h3>
+            <form id="mark-attendance-form">
+                <table>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <select id="att-emp"></select>
+                        </td>
+                        <td><input type="date" value="2025-12-11"></td>
+                        <td>
+                            <select>
+                                <option>Present</option>
+                                <option>Absent</option>
+                                <option>Late</option>
+                                <option>Half Day</option>
+                            </select>
+                        </td>
+                        <td><input type="time" value="08:30"></td>
+                        <td><input type="time" value="17:00"></td>
+                    </tr>
+                </table>
+                <input type="submit" value="Save Attendance">
+            </form>
+        </div>
+
+        <!-- Recent Attendance Records -->
+        <div class="card">
+            <h3>Recent Attendance Records</h3>
+            <table id="recent-attendance">
+                <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Employee Selection & Dynamic Data -->
+        <div class="card">
+            <h3>Select Employee to View Records</h3>
+            <select id="employee-select">
+                <option value="">-- Select an Employee --</option>
+            </select>
+
+            <div id="employee-data" style="margin-top:20px;">
+                <h4>Attendance Records</h4>
+                <table id="attendance-table">
+                    <thead>
+                        <tr><th>Date</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <h4>Leave Requests</h4>
+                <table id="leave-table">
+                    <thead>
+                        <tr><th>Date</th><th>Reason</th><th>Status</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Attendance Summary Chart -->
+        <div class="card">
+            <h3>Attendance Summary</h3>
+            <canvas id="attendanceChart" height="150"></canvas>
+        </div>
+
+    </section>
+
+    <footer>
+        <p><strong>ModernTech HR System</strong> &copy; 2025 ModernTech Solutions</p>
+    </footer>
+</div>
+
+<script src="attendance.js"></script>
+</body>
+</html>

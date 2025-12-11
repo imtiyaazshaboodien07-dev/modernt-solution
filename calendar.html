@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Calendar</title>
+<link rel="stylesheet" href="calendar.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+<button id="sidebar-toggle">&#9776;</button>
+
+<div class="sidebar" id="sidebar">
+    <div class="logo">ModernTech</div>
+    <a href="login.html">Logout</a>
+    <a href="index.html">Dashboard</a>
+    <a href="employees.html">Employees</a>
+    <a href="payroll.html">Payroll</a>
+    <a href="leave.html">Time Off</a>
+    <a href="attendance.html">Attendance</a>
+    <a href="reports.html">Reports</a>
+    <a href="calendar.html" class="active">Calendar</a>
+</div>
+
+<div class="main">
+    <header>
+        <h1>Company Calendar</h1>
+        <p>Manage company events and view monthly schedules</p>
+    </header>
+
+    <div class="calendar-controls">
+        <button id="prev-month">&lt; Previous</button>
+        <h2 id="month-year"></h2>
+        <button id="next-month">Next &gt;</button>
+        <button id="export-pdf">Export as PDF</button>
+    </div>
+
+    <div class="calendar" id="calendar"></div>
+
+    <!-- Modal -->
+    <div id="event-modal">
+        <div class="modal-content">
+            <h3>Add Event</h3>
+            <input type="text" id="event-date" readonly>
+            <input type="text" id="event-title" placeholder="Event title">
+            <button id="save-event">Save Event</button>
+            <button id="close-modal">Cancel</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>ModernTech HR System</strong></p>
+        <p>© 2025 ModernTech Solutions</p>
+    </footer>
+</div>
+
+<script src="calendar.js"></script>
+</body>
+</html>

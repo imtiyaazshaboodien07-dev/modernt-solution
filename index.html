@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR System - Dashboard</title>
+<link rel="stylesheet" href="index.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">ModernTech</div>
+    </div>
+    <ul>
+        <li><a href="login.html">Logout</a></li>
+        <li class="active"><a href="index.html">Dashboard</a></li>
+        <li><a href="employees.html">Employees</a></li>
+        <li><a href="payroll.html">Payroll</a></li>
+        <li><a href="leave.html">Time Off</a></li>
+        <li><a href="attendance.html">Attendance</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+    </ul>
+</div>
+
+<!-- Toggle Button (always visible) -->
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<!-- Main Content -->
+<div class="main" id="main">
+    <header>
+        <h1>ModernTech HR System</h1>
+        <p>Dynamic Dashboard</p>
+    </header>
+
+    <!-- Dashboard Stats Section -->
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="card">
+            <h3>Company Statistics</h3>
+            <table>
+                <tr><th>Metric</th><th>Value</th></tr>
+                <tr><td>Total Employees</td><td id="total-employees">—</td></tr>
+                <tr><td>Active Today</td><td id="active-today">—</td></tr>
+                <tr><td>Pending Requests</td><td id="pending-requests">—</td></tr>
+                <tr><td>Next Payroll Date</td><td>December 15, 2024</td></tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="employees.html">View All Employees</a></li>
+                <li><a href="payroll.html">Process Payroll</a></li>
+                <li><a href="leave.html">Approve Time Off Requests</a></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Recent Activity</h3>
+            <ul id="recent-activity">
+                <!-- Filled dynamically -->
+            </ul>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Payroll Over Time</h3>
+                <canvas id="payrollChart"></canvas>
+            </div>
+            <div class="card">
+                <h3>Attendance This Week</h3>
+                <canvas id="attendanceChart"></canvas>
+            </div>
+            <div class="card">
+                <h3>Department Payroll Distribution</h3>
+                <canvas id="departmentChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>ModernTech HR System</strong> — Dynamic Dashboard</p>
+        <p>&copy; 2024 ModernTech Solutions</p>
+    </footer>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

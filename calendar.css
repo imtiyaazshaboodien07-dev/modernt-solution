@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background: linear-gradient(purple, blue);
+    padding-top: 20px;
+    transition: width 0.3s;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.sidebar.collapsed {
+    width: 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #eee;
+    display: block;
+    padding: 12px 20px;
+}
+
+.sidebar a:hover {
+    background-color: #ffffff1a;
+}
+
+.sidebar a.active {
+    background-color: #35095e;
+    border-left: 4px solid #fff;
+}
+
+/* Persistent toggle button */
+#sidebar-toggle {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    font-size: 20px;
+    background: #7522c3;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* Main content */
+.main {
+    margin-left: 240px;
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar.collapsed ~ .main {
+    margin-left: 20px;
+}
+
+/* Calendar */
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.calendar div {
+    padding: 10px;
+    background-color: #2a2a2a;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 60px;
+    position: relative;
+}
+
+.calendar .header {
+    font-weight: bold;
+    background-color: #7522c3;
+}
+
+.calendar .today {
+    border: 2px solid #8e44ad;
+}
+
+.calendar .selected {
+    background-color: #8e44ad;
+    color: #fff;
+}
+
+.event {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    right: 4px;
+    font-size: 10px;
+    background-color: #7522c3;
+    color: #fff;
+    border-radius: 3px;
+    padding: 1px 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Modal for adding events */
+#event-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+#event-modal .modal-content {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+}
+
+#event-modal input, #event-modal textarea, #event-modal select {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 6px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+#event-modal button {
+    background-color: #7522c3;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#event-modal button:hover {
+    background-color: #8e44ad;
+}
+
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .sidebar { width: 60px; }
+    .main { margin-left: 70px; }
+    .calendar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Calendar control buttons styling */
+.calendar-controls button {
+    background-color: #7522c3;  /* Matches other buttons */
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    margin: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.calendar-controls button:hover {
+    background-color: #8e44ad;  /* Hover effect like other buttons */
+}
+
+/* Optional: make month-year centered nicely on mobile */
+.calendar-controls h2 {
+    margin: 0 10px;
+    flex-grow: 1;
+    text-align: center;
+}

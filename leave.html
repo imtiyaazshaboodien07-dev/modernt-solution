@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR System - Time Off</title>
+    <link rel="stylesheet" href="leave.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar Toggle -->
+    <button id="sidebar-toggle">&#9776;</button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo">ModernTech</div>
+        <a href="login.html">Logout</a>
+        <a href="index.html">Dashboard</a>
+        <a href="employees.html">Employees</a>
+        <a href="payroll.html">Payroll</a>
+        <a href="leave.html" class="active">Time Off</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="reports.html">Reports</a>
+        <a href="calendar.html">Calendar</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+        <header>
+            <h1>Time Off Management</h1>
+            <p>Employee Leave Requests & History</p>
+        </header>
+
+        <div class="grid-container">
+            <div class="grid-item form-section">
+                <h2>Submit Time Off Request</h2>
+                <form id="leave-request-form">
+                    <label>Employee Name:
+                        <select id="emp-select"></select>
+                    </label>
+                    <label>Leave Type:
+                        <select>
+                            <option>Vacation</option>
+                            <option>Sick Leave</option>
+                            <option>Personal</option>
+                            <option>Family Responsibility</option>
+                            <option>Medical Appointment</option>
+                            <option>Bereavement</option>
+                            <option>Maternity/Paternity</option>
+                            <option>Childcare</option>
+                        </select>
+                    </label>
+                    <label>Start Date: <input type="date"></label>
+                    <label>End Date: <input type="date"></label>
+                    <label>Reason: <textarea rows="3"></textarea></label>
+                    <input type="submit" value="Submit Request">
+                </form>
+            </div>
+
+            <div class="grid-item table-section">
+                <h2>Current Pending Requests</h2>
+                <table id="pending-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Leave Type</th>
+                            <th>Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="grid-item table-section">
+                <h2>Recent Leave History</h2>
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Leave Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="grid-item form-section">
+                <h2>Approve/Reject Requests</h2>
+                <form id="leave-decision-form">
+                    <label>Select Request: <select id="req-select"></select></label>
+                    <label>Action:
+                        <select>
+                            <option>Approve</option>
+                            <option>Reject</option>
+                        </select>
+                    </label>
+                    <label>Comments: <textarea rows="2"></textarea></label>
+                    <input type="submit" value="Submit Decision">
+                </form>
+            </div>
+
+            <div class="grid-item chart-section">
+                <h2>Leave Statistics</h2>
+                <div id="leave-chart" class="chart-placeholder"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 ModernTech Solutions</p>
+    </footer>
+
+    <script src="leave.js"></script>
+</body>
+</html>

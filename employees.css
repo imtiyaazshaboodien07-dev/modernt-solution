@@ -1,0 +1,184 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background: linear-gradient(purple, blue);
+    padding-top: 20px;
+    transition: width 0.3s;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.sidebar ul li {
+    margin: 10px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #eee;
+    display: block;
+    padding: 10px 20px;
+    border-left: 4px solid transparent;
+    transition: background 0.3s, border-left 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.sidebar ul li.active a {
+    background-color: #35095e;
+    border-left: 4px solid #fff;
+}
+
+/* Toggle Button */
+.sidebar-toggle {
+    position: fixed;
+    top: 15px;
+    left: 10px;
+    background-color: #35095e;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 20;
+}
+
+.sidebar-toggle:hover {
+    background-color: #7522c3;
+}
+
+/* Collapsed Sidebar */
+.sidebar.collapsed {
+    width: 0;
+    padding: 0;
+}
+
+.sidebar.collapsed ul,
+.sidebar.collapsed .logo {
+    display: none;
+}
+
+/* Main Content */
+.main {
+    margin-left: 220px;
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+
+.main.expanded {
+    margin-left: 0;
+}
+
+/* Cards */
+.card {
+    background-color: #2a2a2a;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: transform 0.2s, opacity 0.2s, background-color 0.3s ease;
+}
+
+.card:hover {
+    opacity: 0.95;
+    transform: translateY(-2px);
+    background-color: #35095e;
+}
+
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table th, table td {
+    border: 4px solid #555;
+    padding: 8px;
+    text-align: left;
+    color: #ddd;
+}
+
+table th {
+    background-color: #7522c3;
+}
+
+form input, form select, form textarea {
+    background-color: #2a2a2a;
+    border: 1px solid #555;
+    color: #ddd;
+    padding: 5px;
+    margin-top: 5px;
+    display: block;
+    width: 95%;
+    border-radius: 4px;
+}
+
+form input[type="submit"] {
+    background-color: #7522c3;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+form input[type="submit"]:hover {
+    background-color: #6a0dad;
+}
+
+canvas {
+    width: 100% !important;
+    height: 250px !important;
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main, .main.expanded {
+        margin-left: 0;
+        padding: 10px;
+    }
+}
+

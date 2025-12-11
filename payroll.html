@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR System - Payroll</title>
+    <link rel="stylesheet" href="payroll.css">
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Collapse Button -->
+    <button id="sidebar-toggle">☰</button>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">ModernTech</div>
+        <a href="login.html">Logout</a>
+        <a href="index.html">Dashboard</a>
+        <a href="employees.html">Employees</a>
+        <a href="payroll.html" class="active">Payroll</a>
+        <a href="leave.html">Time Off</a>
+        <a href="attendance.html">Attendance</a>
+        <a href="reports.html">Reports</a>
+        <a href="calendar.html">Calendar</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header>
+            <h1>Payroll Management</h1>
+            <p>Manage Employee Payroll and Generate Payslips</p>
+        </header>
+
+        <!-- Grid Layout -->
+        <div class="grid-container">
+
+            <!-- Payroll Data Card -->
+            <div class="card">
+                <h2>Current Payroll Data</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Hours Worked</th>
+                            <th>Leave Deductions</th>
+                            <th>Final Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payrollTableBody">
+                        <!-- JS will populate -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payroll Calculator Card -->
+            <div class="card">
+                <h2>Payroll Calculator</h2>
+                <form id="payroll-form">
+                    <label>Employee: 
+                        <select id="calc-emp"></select>
+                    </label>
+
+                    <label>Hours Worked: 
+                        <input type="number" id="hoursWorked" value="160">
+                    </label>
+
+                    <label>Overtime Hours: 
+                        <input type="number" id="overtimeHours" value="0">
+                    </label>
+                    <label><input type="checkbox" id="overtimePay"> Add Overtime Pay</label>
+
+                    <label><input type="checkbox" id="bonusPay"> Add Bonus</label>
+                    <label><input type="checkbox" id="allowanceTransport"> Transport Allowance</label>
+                    <label><input type="checkbox" id="allowanceMeal"> Meal Allowance</label>
+
+                    <label>Month: 
+                        <input type="month" id="payMonth" value="2024-12">
+                    </label>
+
+                    <input type="submit" value="Calculate Payroll">
+                </form>
+                <p>Final Salary: <span id="finalSalary">0.00</span></p>
+            </div>
+
+            <!-- Digital Payslip Card -->
+            <div class="card">
+                <h2>Generate Digital Payslip</h2>
+                <form id="payslipForm">
+                    <label>Select Employee: 
+                        <select id="payslip-emp"></select>
+                    </label>
+                    <label>Pay Period: 
+                        <input type="month" id="payslipMonth">
+                    </label>
+                    <input type="submit" value="Generate Payslip">
+                </form>
+            </div>
+
+            <!-- Payroll Charts Card -->
+            <div class="card chart-card">
+                <h2>Payroll Charts</h2>
+                <canvas id="payrollChart"></canvas>
+            </div>
+
+        </div> <!-- end grid-container -->
+
+        <footer>
+            <p><strong>ModernTech HR System</strong></p>
+            <p>Dynamic Payroll - Data-Driven</p>
+            <p>© 2024 ModernTech Solutions</p>
+        </footer>
+    </div> <!-- end main-content -->
+
+    <script src="payroll.js"></script>
+</body>
+</html>

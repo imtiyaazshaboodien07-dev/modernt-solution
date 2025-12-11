@@ -1,0 +1,214 @@
+/* General */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #ddd;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background: linear-gradient( purple, blue);
+    padding-top: 20px;
+    transition: width 0.3s ease, padding 0.3s ease;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.sidebar.collapsed {
+    width: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.sidebar .logo {
+    text-align: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .logo {
+    opacity: 0;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #eee;
+    display: block;
+    padding: 12px 20px;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed a {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+.sidebar a:hover {
+    background-color: #ffffff1a;
+}
+
+.sidebar a.active {
+    background-color: #35095e;
+    border-left: 4px solid #fff;
+}
+
+/* Sidebar Toggle */
+#sidebar-toggle {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    font-size: 20px;
+    background: #7522c3;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* Main Content */
+.main {
+    margin-left: 220px;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed ~ .main {
+    margin-left: 0;
+}
+
+/* Grid Layout */
+.grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Cards */
+.grid-item {
+    background-color: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.grid-item h2 {
+    margin-top: 0;
+}
+
+/* Scrollable content */
+.grid-item form,
+.grid-item table,
+.grid-item .chart-placeholder {
+    overflow: auto;
+    max-height: 450px;
+}
+
+/* Forms */
+form input, form select, form textarea {
+    background-color: #2a2a2a;
+    border: 1px solid #555;
+    color: #ddd;
+    padding: 5px;
+    margin-top: 5px;
+    width: 100%;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+form input[type="submit"], button {
+    background-color: #7522c3;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+form input[type="submit"]:hover, button:hover {
+    background-color: #8e44ad;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    border: 1px solid #555;
+    padding: 8px;
+    text-align: left;
+    color: #ddd;
+}
+
+table th {
+    background-color: #7522c3;
+}
+
+/* Footer */
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Chart */
+.chart-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#leave-chart {
+    width: 100%;
+    height: 250px !important;
+    max-height: 250px !important;
+    background: #2a2a2a;
+    border-radius: 10px;
+    padding: 10px;
+    overflow: hidden !important;
+}
+
+#leave-chart canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .main { padding: 15px; }
+    form input, form select, form textarea { font-size: 14px; }
+    table th, table td { font-size: 13px; padding: 6px; }
+}
+
+@media (max-width: 768px) {
+    #sidebar-toggle { font-size: 22px; padding: 8px 12px; }
+    .main { margin-left: 0; padding: 10px; }
+    #sidebar { width: 180px; }
+    .grid-item { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+    #sidebar { width: 150px; }
+    form input, form select, form textarea { font-size: 12px; }
+    table th, table td { font-size: 12px; padding: 4px; }
+}
